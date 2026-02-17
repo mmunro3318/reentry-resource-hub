@@ -93,7 +93,7 @@ Feed this to `/speckit.specify`:
 As a developer, I want shadcn/ui configured in pure JavaScript mode so that I can use pre-built, accessible UI components (buttons, cards, inputs) throughout the app without writing them from scratch.
 
 ### Description
-Set up the shadcn/ui component library in JS mode (no TypeScript). This includes initializing the library, generating a class-name utility function, and pre-generating the first three components needed for upcoming features. All generated files must be `.jsx`, not `.tsx`.
+Set up the shadcn/ui component library in JS mode (no TypeScript). This includes initializing the library, generating a class-name utility function, and pre-generating the first three components needed for upcoming features. All generated files must be `.jsx`, not `.tsx`. Define and create a `preview.jsx` page that displays in an ordered fashion all components and component variants for quick review and iteration throughout the project.
 
 ### Acceptance Criteria
 - [ ] `components.json` exists with `"tsx": false`
@@ -394,13 +394,13 @@ Feed this to `/speckit.plan`:
 
 ### Sequence
 
-| # | Spec | Depends On | Deliverable |
-|---|------|-----------|-------------|
-| 1 | Project Structure & Configuration | — | Directories, aliases, placeholder page |
-| 2 | shadcn/ui Setup (JS Mode) | Spec 1 | Component library, cn() utility, Button/Card/Input |
-| 3 | SQLite Database Connection | Spec 1 | `getDb()` singleton, `setManyToMany` helper |
-| 4 | Migration Runner & Schema | Spec 3 | Migration runner, all 11 tables created |
-| 5 | Seed Data | Spec 4 | 22 categories, 6 offense types, sample resources |
+| #   | Spec                              | Depends On | Deliverable                                        |
+| --- | --------------------------------- | ---------- | -------------------------------------------------- |
+| 1   | Project Structure & Configuration | —          | Directories, aliases, placeholder page             |
+| 2   | shadcn/ui Setup (JS Mode)         | Spec 1     | Component library, cn() utility, Button/Card/Input |
+| 3   | SQLite Database Connection        | Spec 1     | `getDb()` singleton, `setManyToMany` helper        |
+| 4   | Migration Runner & Schema         | Spec 3     | Migration runner, all 11 tables created            |
+| 5   | Seed Data                         | Spec 4     | 22 categories, 6 offense types, sample resources   |
 
 ### Workflow per Spec
 
@@ -414,6 +414,7 @@ For each spec above, follow the Spec Kit phases in order:
 6. **Commit** — one commit per spec
 
 ### Tips
+
 - **One spec at a time.** Don't combine specs — each should be a single Spec Kit session.
 - **Verify before advancing.** After each spec, confirm acceptance criteria before starting the next.
 - **Keep the constitution light.** Your `CLAUDE.md` already serves as the project constitution. Point Spec Kit to it rather than duplicating rules.
@@ -423,6 +424,7 @@ For each spec above, follow the Spec Kit phases in order:
 ### What Comes After Phase 1
 
 Once Foundation is complete, Phase 2 (Core CRUD) would be broken into similar atomic specs:
+
 - Resources GET API (list with pagination + category join)
 - Resources POST API (create with Zod validation + junction table writes)
 - Resources PUT API (update)

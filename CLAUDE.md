@@ -2,6 +2,10 @@
 
 A web app helping a peer support specialist discover, manage, and share reentry resources for justice-impacted individuals in King County, WA. Single-user MVP — no auth required.
 
+## User Notes/Directives
+
+- **Error Black Hole:** If you encounter an error, pause and think carefully about the cause of the error, and attempt a single fix. If you continue to get errors, escalate to the user immediately with careful notes about the error. **Do not** keep digging that hole.
+
 ## Tech Stack
 
 - **Frontend + API:** Next.js (App Router) with pure JavaScript (no TypeScript), Tailwind CSS v4 (CSS variable syntax), shadcn/ui (`"tsx": false` in `components.json` for JS mode)
@@ -95,3 +99,12 @@ n8n workflows POST to `/api/pending-resources` (discovery) and update resource s
 - Ollama is the primary LLM provider (local); OpenRouter is the API fallback (<$0.25/M tokens). See `docs/n8n-design-doc.md` for model routing details
 - shadcn/ui works in pure JS — set `"tsx": false` in `components.json` and use `jsconfig.json` for path aliases
 - No separate Express server — all API routes live in Next.js Route Handlers for single-deployment on Vercel
+
+## Active Technologies
+
+- JavaScript ES6+ (no TypeScript), Node.js + Next.js 16.1.6, React 19.2.3, Tailwind CSS v4, shadcn/ui (new-york style), clsx, tailwind-merge, class-variance-authority, lucide-react, tw-animate-css, radix-ui (001-shadcn-ui-setup)
+- N/A (no data layer for this feature) (001-shadcn-ui-setup)
+
+## Recent Changes
+
+- 001-shadcn-ui-setup: Added JavaScript ES6+ (no TypeScript), Node.js + Next.js 16.1.6, React 19.2.3, Tailwind CSS v4, shadcn/ui (new-york style), clsx, tailwind-merge, class-variance-authority, lucide-react, tw-animate-css, radix-ui
