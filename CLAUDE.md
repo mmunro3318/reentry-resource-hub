@@ -1,0 +1,97 @@
+# Reentry Resource Hub
+
+A web app helping a peer support specialist discover, manage, and share reentry resources for justice-impacted individuals in King County, WA. Single-user MVP — no auth required.
+
+## Tech Stack
+
+- **Frontend + API:** Next.js (App Router) with pure JavaScript (no TypeScript), Tailwind CSS v4 (CSS variable syntax), shadcn/ui (`"tsx": false` in `components.json` for JS mode)
+- **API Layer:** Next.js Route Handlers (`app/api/`) — no separate Express server
+- **Database:** SQLite via `better-sqlite3` — no ORM, use raw SQL
+- **Validation:** Zod for all API input validation
+- **Data Fetching:** Server Components for page loads, SWR for interactive features (search, filters, inbox actions)
+- **Automation:** n8n (Docker self-hosted) + Ollama (local LLM, primary) + OpenRouter (API fallback) — see `docs/n8n-design-doc.md`
+- **Deployment:** Vercel (single app — frontend + API)
+- **Language:** JavaScript ES6+ modules throughout
+
+## Project Structure
+
+```
+docs/              → Design documents (PDD, hub writeup, n8n design, schema design)
+app/               → Next.js App Router
+  api/             → Route Handlers (REST API endpoints)
+  (routes)/        → Page components
+components/        → React components
+  ui/              → shadcn/ui generated components (.jsx)
+lib/               → Shared utilities
+  db/              → SQLite connection, helpers, migration runner
+db/
+  migrations/      → Plain .sql migration files
+  seed/            → Seed data SQL files
+n8n/               → n8n workflow exports, docker-compose, env config
+  workflows/       → Exported JSON workflow files
+```
+
+## Commands
+
+```bash
+npm install && npm run dev    # Dev server (port 3000, includes API routes)
+```
+
+## Code Style
+
+- ES modules (`import`/`export`), never CommonJS (`require`)
+- Pure JavaScript — do not use TypeScript
+- Tailwind v4 syntax with CSS variables — no Tailwind v3 `@apply` patterns
+- shadcn/ui components for all form elements, modals, and UI primitives (JS mode: `"tsx": false`)
+- Zod schemas co-located with route handlers for input validation
+- Lean function design — keep functions under 70 lines (when prototyping, mark large functions for refactor to comply)
+
+## Database
+
+- SQLite via `better-sqlite3` with raw SQL queries (no ORM, no query builder)
+- `PRAGMA foreign_keys = ON` must be set per-connection
+- Migration scripts as plain `.sql` files in `db/migrations/`
+- Soft-delete resources by setting `status = 'archived'` — never hard delete without user confirm
+- Multi-value fields (categories, offense restrictions, client needs) use **junction tables**, not JSON arrays — see `docs/schema-design-doc.md`
+- Core tables: `resources`, `pending_resources`, `clients`, `referrals`, `validation_logs`
+- Lookup tables: `categories` (22 fixed entries), `offense_types`
+- Junction tables: `resource_categories`, `resource_offense_restrictions`, `pending_resource_categories`, `client_needs`
+- Pagination: offset-based (`?page=1&limit=20`)
+
+## API Design
+
+Next.js Route Handlers under `app/api/`:
+
+- `/api/resources` — CRUD for verified resources
+- `/api/pending-resources` — inbox for AI-discovered resources (approve/reject workflow)
+- `/api/clients` — client profile management
+- `/api/referrals` — log and track client-to-resource referrals
+- `/api/validation-logs` — link check results (written by n8n, read-only from frontend)
+- `/api/categories` — read-only list of resource categories (from lookup table)
+
+n8n workflows POST to `/api/pending-resources` (discovery) and update resource status (validation).
+
+## Key Features (MVP)
+
+1. **Resource Database** — CRUD catalog with grid/list view, offset pagination, search, and category/location filters
+2. **AI Discovery (n8n)** — automated weekly scraping → pending inbox → approve/reject workflow, plus manual "Deep Search" trigger
+3. **Link Validation (n8n)** — weekly URL checks, status badges (green/yellow/red), flags broken links as `needs_review`
+4. **Search & Filtering** — real-time text search (SWR), multi-select category filter, location dropdown, status filter
+5. **Client Management** — client profiles, referral logging via "Refer" button on resource cards, referral history view
+6. **Client Matching** — simple tag overlap: match client `needs` against resource `categories`, ranked by overlap count
+
+## Development Phases
+
+1. **Foundation** — Next.js scaffold with shadcn/ui, SQLite schema, migrations, seed data
+2. **Core CRUD** — Resources API + UI, search/filter, pagination
+3. **Automation** — n8n discovery/validation workflows, pending inbox UI
+4. **Client Module** — Clients CRUD, referral logging, client-resource matching, UI polish
+
+## Gotchas
+
+- The PDD (`docs/pdd.md`) is the source of truth — it overrides `docs/hub-writeup.md` on all technical decisions
+- Resource categories are a fixed set of 22 — defined in `categories` lookup table and seeded in migration. Full list in `docs/schema-design-doc.md`
+- n8n is the automation layer — do not build Python microservices or call AI APIs directly from the app
+- Ollama is the primary LLM provider (local); OpenRouter is the API fallback (<$0.25/M tokens). See `docs/n8n-design-doc.md` for model routing details
+- shadcn/ui works in pure JS — set `"tsx": false` in `components.json` and use `jsconfig.json` for path aliases
+- No separate Express server — all API routes live in Next.js Route Handlers for single-deployment on Vercel
