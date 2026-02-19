@@ -4,6 +4,8 @@ A web app helping a peer support specialist discover, manage, and share reentry 
 
 ## User Notes/Directives
 
+- **Bash Instance:** Your Claude Code instance is running in a Git Bash terminal -- use the appropriate Bash commands (Read, Write, etc.) to read and navigate the repo.
+
 - **Error Black Hole:** If you encounter an error, pause and think carefully about the cause of the error, and attempt a single fix. If you continue to get errors, escalate to the user immediately with careful notes about the error. **Do not** keep digging that hole.
 
 ## Tech Stack
@@ -107,4 +109,4 @@ n8n workflows POST to `/api/pending-resources` (discovery) and update resource s
 
 ## Recent Changes
 
-- 001-shadcn-ui-setup: Added JavaScript ES6+ (no TypeScript), Node.js + Next.js 16.1.6, React 19.2.3, Tailwind CSS v4, shadcn/ui (new-york style), clsx, tailwind-merge, class-variance-authority, lucide-react, tw-animate-css, radix-ui
+- 001-shadcn-ui-setup: **Complete.** shadcn/ui initialized (new-york style, `"tsx": false`), Button/Card/Input components generated as `.jsx`. Font/palette preview page at `/preview/fonts` compares Inter, Manrope, IBM Plex Sans, Sora across dark-teal and warm-parchment themes. Font and palette choices pending — once decided, map values into `globals.css` OKLCH variables. shadcn components are installed but not yet rendered in any app page; next UI feature will be their first real consumer. Radix uses unified `radix-ui` package (not individual `@radix-ui/react-*`).

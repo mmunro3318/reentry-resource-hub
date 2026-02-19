@@ -35,7 +35,7 @@ As a developer, I want the project's color palette, text styles, and font config
 ### Description
 Replace the default shadcn/ui theme variables in `globals.css` with the Dark Glass Teal palette defined in `docs/ui-ux/ui-ux-design-doc.md`. This includes neutral backgrounds (blue-green charcoal family), muted text colors, barely-there borders, teal accent family, and state colors (focus ring, hover tint, active surface). Map these custom tokens to shadcn's expected CSS variables (--background, --primary, --border, etc.) so all installed components pick up the new theme automatically.
 
-Additionally, install and configure the chosen primary font (answer open question #1 before running this), define the type scale (page title, section title, body, label), and enforce the typography rules (no pure white text, short lines, calm weight).
+Additionally, install and configure the chosen primary font (Inter), define the type scale (page title, section title, body, label), and enforce the typography rules (no pure white text, short lines, calm weight).
 
 ### Acceptance Criteria
 - [ ] `globals.css` contains all Dark Glass Teal color tokens as CSS variables
@@ -600,13 +600,13 @@ Feed this to `/speckit.plan`:
 
 ### Sequence
 
-| # | Branch | Spec | Roadmap Features | Depends On |
-|---|--------|------|-----------------|------------|
-| 1 | `002-design-tokens-typography` | Design Tokens & Typography | 1, 2 | `001-shadcn-ui-setup` |
-| 2 | `003-atmosphere-glass-panels` | Background Atmosphere & Glass Panels | 3, 4 | 002 |
-| 3 | `004-component-theming` | Component Theming | 5 | 003 |
-| 4 | `005-dashboard-shell` | Dashboard Shell Layout | 6 | 004 |
-| 5 | `006-polish-responsive-a11y` | Polish, Responsive & Accessibility | 7, 8, 9 | 005 |
+| #   | Branch                         | Spec                                 | Roadmap Features | Depends On            |
+| --- | ------------------------------ | ------------------------------------ | ---------------- | --------------------- |
+| 1   | `002-design-tokens-typography` | Design Tokens & Typography           | 1, 2             | `001-shadcn-ui-setup` |
+| 2   | `003-atmosphere-glass-panels`  | Background Atmosphere & Glass Panels | 3, 4             | 002                   |
+| 3   | `004-component-theming`        | Component Theming                    | 5                | 003                   |
+| 4   | `005-dashboard-shell`          | Dashboard Shell Layout               | 6                | 004                   |
+| 5   | `006-polish-responsive-a11y`   | Polish, Responsive & Accessibility   | 7, 8, 9          | 005                   |
 
 > **Feature 10 (Marketing/Landing Page)** is deferred. Not included here. Can be specced later if needed.
 
