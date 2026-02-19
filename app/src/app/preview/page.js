@@ -8,6 +8,7 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import PreviewShell from "./PreviewShell";
 
 function SectionHeading({ children }) {
   return (
@@ -105,19 +106,7 @@ function InputSection() {
 
 export default function PreviewPage() {
   return (
-    <div
-      className="min-h-screen relative"
-      style={{ background: "linear-gradient(to bottom, var(--bg-0), var(--bg-1))" }}
-    >
-      {/* Radial vignette overlay */}
-      <div
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.4) 100%)",
-        }}
-      />
-
+    <PreviewShell>
       <div className="relative z-10 max-w-3xl mx-auto px-6 py-12">
         {/* Header */}
         <div className="mb-12 text-center">
@@ -125,7 +114,7 @@ export default function PreviewPage() {
             Component Sampler
           </p>
           <h1 className="text-page-title mb-2" style={{ color: "var(--text-strong)" }}>
-            Dark Glass Teal
+            Dark Glass Teal / Warm Parchment
           </h1>
           <p className="text-body" style={{ color: "var(--text-muted)" }}>
             All installed shadcn/ui components rendered with the design token palette.
@@ -147,6 +136,6 @@ export default function PreviewPage() {
           </p>
         </div>
       </div>
-    </div>
+    </PreviewShell>
   );
 }

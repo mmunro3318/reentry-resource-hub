@@ -140,4 +140,74 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Light Warm Parchment + Oxidized Copper — scoped to preview toggle */
+  [data-theme="light"] {
+    --radius: 0.625rem;
+
+    /* Neutrals */
+    --bg-0: #F5F0E8;
+    --bg-1: #EDE7DB;
+    --bg-2: #E5DFD3;
+    --bg-3: #DDD6C8;
+
+    /* Text */
+    --text-strong: #2C2520;
+    --text-default: #4A4035;
+    --text-muted: #7A6F62;
+    --text-faint: #A89E90;
+
+    /* Accents */
+    --accent-0: #C4967A;
+    --accent-1: #A0715A;
+    --accent-2: #8A6150;
+    --accent-3: #B08468;
+
+    /* Borders */
+    --border-subtle: rgba(0, 0, 0, 0.05);
+    --border-default: rgba(0, 0, 0, 0.08);
+    --divider: rgba(0, 0, 0, 0.06);
+
+    /* States */
+    --focus-ring: rgba(160, 113, 90, 0.40);
+    --hover-tint: rgba(160, 113, 90, 0.06);
+    --active-surface: rgba(160, 113, 90, 0.15);
+
+    /* shadcn/ui mappings → Warm Parchment */
+    --background: #F5F0E8;
+    --foreground: #4A4035;
+    --card: #EDE7DB;
+    --card-foreground: #4A4035;
+    --popover: #E5DFD3;
+    --popover-foreground: #4A4035;
+    --primary: #A0715A;
+    --primary-foreground: #F5F0E8;
+    --secondary: #E5DFD3;
+    --secondary-foreground: #4A4035;
+    --muted: #E5DFD3;
+    --muted-foreground: #7A6F62;
+    --accent: rgba(160, 113, 90, 0.15);
+    --accent-foreground: #2C2520;
+    --destructive: #A55A5A;
+    --border: rgba(0, 0, 0, 0.08);
+    --input: rgba(0, 0, 0, 0.06);
+    --ring: rgba(160, 113, 90, 0.40);
+
+    /* Chart colors — copper palette derived */
+    --chart-1: #A0715A;
+    --chart-2: #C4967A;
+    --chart-3: #8A6150;
+    --chart-4: #B08468;
+    --chart-5: #6E4F40;
+
+    /* Sidebar */
+    --sidebar: #EDE7DB;
+    --sidebar-foreground: #4A4035;
+    --sidebar-primary: #A0715A;
+    --sidebar-primary-foreground: #F5F0E8;
+    --sidebar-accent: rgba(160, 113, 90, 0.15);
+    --sidebar-accent-foreground: #2C2520;
+    --sidebar-border: rgba(0, 0, 0, 0.08);
+    --sidebar-ring: rgba(160, 113, 90, 0.40);
+  }
 }
