@@ -141,6 +141,99 @@
     @apply bg-background text-foreground;
   }
 
+  /* Yass, Girl: Pink Jade — scoped to preview toggle */
+  [data-theme="yass"] {
+    --radius: 0.625rem;
+
+    /* Deep plum-charcoal base */
+    --bg-0: #1C1216;
+    --bg-1: #24161C;
+    --bg-2: #301C24;
+    --bg-3: #3A2230;
+
+    /* Text — slightly luminous */
+    --text-strong: #E8D6DE;
+    --text-default: #CEB8C2;
+    --text-muted: #A28A96;
+    --text-faint: #78646E;
+
+    /* Accents — pink jade (gemstone, not bubblegum) */
+    --accent-0: #EB96B9;
+    --accent-1: #C25C82;
+    --accent-2: #8C3C60;
+    --accent-3: #D07898;
+
+    /* Borders — warmer */
+    --border-subtle: rgba(255, 210, 225, 0.08);
+    --border-default: rgba(255, 210, 225, 0.14);
+    --divider: rgba(255, 210, 225, 0.06);
+
+    /* States */
+    --focus-ring: rgba(235, 150, 185, 0.38);
+    --hover-tint: rgba(235, 150, 185, 0.06);
+    --active-surface: rgba(194, 92, 130, 0.18);
+
+    /* shadcn/ui mappings → Pink Jade */
+    --background: #1C1216;
+    --foreground: #CEB8C2;
+    --card: #24161C;
+    --card-foreground: #CEB8C2;
+    --popover: #301C24;
+    --popover-foreground: #CEB8C2;
+    --primary: #C25C82;
+    --primary-foreground: #1C1216;
+    --secondary: #301C24;
+    --secondary-foreground: #CEB8C2;
+    --muted: #301C24;
+    --muted-foreground: #A28A96;
+    --accent: rgba(194, 92, 130, 0.18);
+    --accent-foreground: #E8D6DE;
+    --destructive: #A55A5A;
+    --border: rgba(255, 210, 225, 0.08);
+    --input: rgba(255, 210, 225, 0.10);
+    --ring: rgba(235, 150, 185, 0.38);
+
+    /* Chart colors — pink jade palette */
+    --chart-1: #C25C82;
+    --chart-2: #EB96B9;
+    --chart-3: #8C3C60;
+    --chart-4: #D07898;
+    --chart-5: #6E2A4A;
+
+    /* Sidebar */
+    --sidebar: #24161C;
+    --sidebar-foreground: #CEB8C2;
+    --sidebar-primary: #C25C82;
+    --sidebar-primary-foreground: #1C1216;
+    --sidebar-accent: rgba(194, 92, 130, 0.18);
+    --sidebar-accent-foreground: #E8D6DE;
+    --sidebar-border: rgba(255, 210, 225, 0.08);
+    --sidebar-ring: rgba(235, 150, 185, 0.38);
+  }
+
+  /* Glam sheen overlay — Yass theme only */
+  html[data-theme="yass"] body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    z-index: 0;
+    background:
+      radial-gradient(
+        600px 300px at 20% 10%,
+        rgba(255, 180, 210, 0.18),
+        transparent 60%
+      ),
+      radial-gradient(
+        700px 420px at 80% 25%,
+        rgba(255, 120, 170, 0.14),
+        transparent 65%
+      ),
+      linear-gradient(120deg, rgba(255, 255, 255, 0.04), transparent 40%);
+    mix-blend-mode: screen;
+  }
+
   /* Light Warm Parchment + Oxidized Copper — scoped to preview toggle */
   [data-theme="light"] {
     --radius: 0.625rem;

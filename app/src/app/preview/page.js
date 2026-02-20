@@ -114,7 +114,7 @@ export default function PreviewPage() {
             Component Sampler
           </p>
           <h1 className="text-page-title mb-2" style={{ color: "var(--text-strong)" }}>
-            Dark Glass Teal / Warm Parchment
+            Dark Glass Teal / Warm Parchment / Yass, Girl
           </h1>
           <p className="text-body" style={{ color: "var(--text-muted)" }}>
             All installed shadcn/ui components rendered with the design token palette.

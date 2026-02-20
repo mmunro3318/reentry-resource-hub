@@ -1,0 +1,46 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - button "Warm Parchment" [ref=e4]
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - paragraph [ref=e7]: Component Sampler
+        - heading "Dark Glass Teal / Warm Parchment / Yass, Girl" [level=1] [ref=e8]
+        - paragraph [ref=e9]: All installed shadcn/ui components rendered with the design token palette.
+      - generic [ref=e10]:
+        - generic [ref=e11]:
+          - heading "Typography" [level=2] [ref=e12]
+          - generic [ref=e13]:
+            - paragraph [ref=e14]: Page Title
+            - paragraph [ref=e15]: Section Title
+            - paragraph [ref=e16]: Resources for justice-impacted individuals in King County, WA. Housing, employment, legal aid, and community support services.
+            - paragraph [ref=e17]: Label Text · Category · Status
+        - generic [ref=e18]:
+          - heading "Buttons" [level=2] [ref=e19]
+          - generic [ref=e20]:
+            - generic [ref=e21]:
+              - button "Default" [ref=e22]
+              - button "Secondary" [ref=e23]
+              - button "Ghost" [ref=e24]
+              - button "Outline" [ref=e25]
+              - button "Destructive" [ref=e26]
+            - generic [ref=e27]:
+              - button "Small" [ref=e28]
+              - button "Default" [ref=e29]
+              - button "Large" [ref=e30]
+        - generic [ref=e31]:
+          - heading "Cards" [level=2] [ref=e32]
+          - generic [ref=e34]:
+            - generic [ref=e35]:
+              - generic [ref=e36]: Housing Assistance
+              - generic [ref=e37]: Transitional housing programs for individuals re-entering the community.
+            - paragraph [ref=e39]: Provides temporary shelter and case management support for up to 18 months. Includes job readiness workshops, financial literacy classes, and connections to permanent housing resources.
+            - button "View Details" [ref=e41]
+        - generic [ref=e42]:
+          - heading "Inputs" [level=2] [ref=e43]
+          - generic [ref=e44]:
+            - textbox "Search resources..." [ref=e45]
+            - textbox "With placeholder text" [ref=e46]
+            - textbox "Disabled input" [disabled]
+      - paragraph [ref=e48]: Dev preview only · Not a production page
+  - button "Open Next.js Dev Tools" [ref=e54] [cursor=pointer]:
+    - img [ref=e55]
