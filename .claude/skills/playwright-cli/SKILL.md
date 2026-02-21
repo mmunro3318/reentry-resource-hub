@@ -101,3 +101,9 @@ This is the typical flow after finishing a feature or fix:
 - Always check `console error` after page load to catch runtime crashes.
 - Use `network` to verify API calls fired correctly.
 - Refs in commands (like `click <ref>`) come from `snapshot` output — run snapshot first, then use the refs it gives you.
+
+## Gotchas
+
+- **Verify the port first.** Next.js auto-increments if the default port is occupied (e.g., 3000→3003). Check with `netstat -an | grep LISTENING` or the dev server output before opening a URL — wrong port causes all commands to hang/timeout.
+- **Next.js dev overlay blocks clicks.** The `<nextjs-portal>` overlay can intercept pointer events on elements near viewport edges (especially bottom). Workaround: use `eval "document.querySelector('selector').click()"` instead of `click <ref>`.
+- **Run commands sequentially.** Chaining with `&&` after `open` is unreliable — the open may background. Run each command as a separate `npx playwright-cli` invocation.

@@ -1,0 +1,222 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - button "Light" [ref=e4]
+    - generic [ref=e5]:
+      - generic [ref=e8]:
+        - list [ref=e11]:
+          - listitem [ref=e12]:
+            - link "Resources" [ref=e13] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e14]
+              - generic [ref=e18]: Resources
+          - listitem [ref=e19]:
+            - link "Inbox" [ref=e20] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e21]
+              - generic [ref=e24]: Inbox
+          - listitem [ref=e25]:
+            - link "Clients" [ref=e26] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e27]
+              - generic [ref=e32]: Clients
+          - listitem [ref=e33]:
+            - link "Referrals" [ref=e34] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e35]
+              - generic [ref=e38]: Referrals
+          - listitem [ref=e39]:
+            - link "Settings" [ref=e40] [cursor=pointer]:
+              - /url: "#"
+              - img [ref=e41]
+              - generic [ref=e44]: Settings
+        - list [ref=e46]:
+          - listitem [ref=e47]:
+            - button "Collapse" [ref=e48]:
+              - img [ref=e49]
+              - generic [ref=e52]: Collapse
+      - main [ref=e53]:
+        - main [ref=e54]:
+          - generic [ref=e55]:
+            - generic [ref=e56]:
+              - paragraph [ref=e57]: Component Sampler
+              - heading "Dark Glass Teal / Warm Parchment / Yass, Girl" [level=1] [ref=e58]
+              - paragraph [ref=e59]: All installed shadcn/ui components rendered with the design token palette.
+            - generic [ref=e60]:
+              - generic [ref=e61]:
+                - heading "Typography" [level=2] [ref=e62]
+                - generic [ref=e63]:
+                  - paragraph [ref=e64]: Page Title
+                  - paragraph [ref=e65]: Section Title
+                  - paragraph [ref=e66]: Resources for justice-impacted individuals in King County, WA. Housing, employment, legal aid, and community support services.
+                  - paragraph [ref=e67]: Label Text · Category · Status
+              - generic [ref=e68]:
+                - heading "Buttons" [level=2] [ref=e69]
+                - generic [ref=e70]:
+                  - generic [ref=e71]:
+                    - button "Default" [ref=e72]
+                    - button "Secondary" [ref=e73]
+                    - button "Ghost" [ref=e74]
+                    - button "Outline" [ref=e75]
+                    - button "Destructive" [ref=e76]
+                  - generic [ref=e77]:
+                    - button "Small" [ref=e78]
+                    - button "Default" [ref=e79]
+                    - button "Large" [ref=e80]
+              - generic [ref=e81]:
+                - heading "Cards" [level=2] [ref=e82]
+                - generic [ref=e84]:
+                  - generic [ref=e85]:
+                    - generic [ref=e86]: Housing Assistance
+                    - generic [ref=e87]: Transitional housing programs for individuals re-entering the community.
+                  - paragraph [ref=e89]: Provides temporary shelter and case management support for up to 18 months. Includes job readiness workshops, financial literacy classes, and connections to permanent housing resources.
+                  - button "View Details" [ref=e91]
+              - generic [ref=e92]:
+                - heading "Inputs" [level=2] [ref=e93]
+                - generic [ref=e94]:
+                  - textbox "Search resources..." [ref=e95]
+                  - textbox "With placeholder text" [ref=e96]
+                  - textbox "Disabled input" [disabled]
+              - generic [ref=e97]:
+                - heading "Badges" [level=2] [ref=e98]
+                - generic [ref=e99]:
+                  - generic [ref=e100]:
+                    - paragraph [ref=e101]: Status
+                    - generic [ref=e102]:
+                      - generic [ref=e103]: Active
+                      - generic [ref=e104]: Needs Review
+                      - generic [ref=e105]: Archived
+                  - generic [ref=e106]:
+                    - paragraph [ref=e107]: Categories
+                    - generic [ref=e108]:
+                      - generic [ref=e109]: Housing
+                      - generic [ref=e110]: Employment
+                      - generic [ref=e111]: Legal Aid
+                  - generic [ref=e112]:
+                    - paragraph [ref=e113]: Link Health
+                    - generic [ref=e114]:
+                      - generic [ref=e115]: Verified
+                      - generic [ref=e116]: Stale
+                      - generic [ref=e117]: Broken
+              - generic [ref=e118]:
+                - heading "Labels" [level=2] [ref=e119]
+                - generic [ref=e120]:
+                  - generic [ref=e121]:
+                    - generic [ref=e122]: Resource Name
+                    - textbox "Resource Name" [ref=e123]:
+                      - /placeholder: Enter resource name...
+                  - generic [ref=e124]:
+                    - checkbox "Show archived resources" [ref=e125]
+                    - checkbox
+                    - generic [ref=e126]: Show archived resources
+              - generic [ref=e127]:
+                - heading "Textarea" [level=2] [ref=e128]
+                - generic [ref=e129]:
+                  - textbox "Describe the resource and services offered..." [ref=e130]
+                  - textbox [disabled] [ref=e131]: Pioneer Human Services provides employment training, housing assistance, and reentry support for justice-impacted individuals in the greater Seattle area.
+              - generic [ref=e132]:
+                - heading "Checkboxes" [level=2] [ref=e133]
+                - generic [ref=e134]:
+                  - generic [ref=e135]:
+                    - checkbox "Include pending resources in search" [ref=e136]
+                    - checkbox
+                    - generic [ref=e137]: Include pending resources in search
+                  - generic [ref=e138]:
+                    - paragraph [ref=e139]: Filter by Category
+                    - generic [ref=e140]:
+                      - generic [ref=e141]:
+                        - checkbox "Housing" [ref=e142]
+                        - checkbox
+                        - generic [ref=e143]: Housing
+                      - generic [ref=e144]:
+                        - checkbox "Employment" [ref=e145]
+                        - checkbox
+                        - generic [ref=e146]: Employment
+                      - generic [ref=e147]:
+                        - checkbox "Legal Aid" [ref=e148]
+                        - checkbox
+                        - generic [ref=e149]: Legal Aid
+                      - generic [ref=e150]:
+                        - checkbox "Mental Health" [ref=e151]
+                        - checkbox
+                        - generic [ref=e152]: Mental Health
+              - generic [ref=e153]:
+                - heading "Selects" [level=2] [ref=e154]
+                - generic [ref=e155]:
+                  - combobox [ref=e156]:
+                    - generic: Location
+                    - img
+                  - combobox [ref=e157]
+                  - combobox [ref=e158]:
+                    - generic: Status
+                    - img
+                  - combobox [ref=e159]
+              - generic [ref=e160]:
+                - heading "Table" [level=2] [ref=e161]
+                - table [ref=e163]:
+                  - rowgroup [ref=e164]:
+                    - row "Resource Name Category Status Last Verified" [ref=e165]:
+                      - columnheader "Resource Name" [ref=e166]
+                      - columnheader "Category" [ref=e167]
+                      - columnheader "Status" [ref=e168]
+                      - columnheader "Last Verified" [ref=e169]
+                  - rowgroup [ref=e170]:
+                    - row "Pioneer Human Services Employment Active 2026-01-15" [ref=e171]:
+                      - cell "Pioneer Human Services" [ref=e172]
+                      - cell "Employment" [ref=e173]
+                      - cell "Active" [ref=e174]
+                      - cell "2026-01-15" [ref=e175]
+                    - row "DESC Housing Needs Review 2025-11-02" [ref=e176]:
+                      - cell "DESC" [ref=e177]
+                      - cell "Housing" [ref=e178]
+                      - cell "Needs Review" [ref=e179]
+                      - cell "2025-11-02" [ref=e180]
+                    - row "Northwest Justice Project Legal Aid Active 2026-02-01" [ref=e181]:
+                      - cell "Northwest Justice Project" [ref=e182]
+                      - cell "Legal Aid" [ref=e183]
+                      - cell "Active" [ref=e184]
+                      - cell "2026-02-01" [ref=e185]
+                    - row "Seattle Mental Health Mental Health Active 2026-01-28" [ref=e186]:
+                      - cell "Seattle Mental Health" [ref=e187]
+                      - cell "Mental Health" [ref=e188]
+                      - cell "Active" [ref=e189]
+                      - cell "2026-01-28" [ref=e190]
+                    - row "King County Re-Entry Reentry Support Archived 2025-08-14" [ref=e191]:
+                      - cell "King County Re-Entry" [ref=e192]
+                      - cell "Reentry Support" [ref=e193]
+                      - cell "Archived" [ref=e194]
+                      - cell "2025-08-14" [ref=e195]
+              - generic [ref=e196]:
+                - heading "Dialog" [level=2] [ref=e197]
+                - button "Delete Resource" [ref=e198]
+              - generic [ref=e199]:
+                - heading "Tabs" [level=2] [ref=e200]
+                - generic [ref=e201]:
+                  - tablist [ref=e202]:
+                    - tab "Details" [selected] [ref=e203]
+                    - tab "Referrals" [ref=e204]
+                    - tab "History" [ref=e205]
+                  - tabpanel "Details" [ref=e206]:
+                    - paragraph [ref=e207]: Pioneer Human Services offers comprehensive employment training, transitional housing, and reentry support for justice-impacted individuals across King County. Services include job readiness workshops, resume assistance, and employer connections.
+              - generic [ref=e208]:
+                - heading "Tooltip" [level=2] [ref=e209]
+                - button [ref=e210]:
+                  - img
+              - generic [ref=e211]:
+                - heading "Dropdown Menu" [level=2] [ref=e212]
+                - button "Actions" [ref=e213]:
+                  - text: Actions
+                  - img
+              - generic [ref=e214]:
+                - heading "Toast" [level=2] [ref=e215]
+                - generic [ref=e216]:
+                  - button "Approve Resource" [ref=e217]
+                  - button "Reject Resource" [ref=e218]
+              - generic [ref=e219]:
+                - heading "Skeleton" [level=2] [ref=e220]
+                - generic [ref=e221]:
+                  - paragraph [ref=e223]: Card Loading
+                  - paragraph [ref=e230]: Table Rows Loading
+            - paragraph [ref=e248]: Dev preview only · Not a production page
+    - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e254] [cursor=pointer]:
+    - img [ref=e255]

@@ -95,6 +95,7 @@ n8n workflows POST to `/api/pending-resources` (discovery) and update resource s
 
 ## Gotchas
 
+- **Dev server port:** Next.js auto-increments if port 3000 is occupied (e.g., 3003). Always check actual port from dev server output before using playwright-cli or curl — wrong port causes silent timeouts.
 - The PDD (`docs/pdd.md`) is the source of truth — it overrides `docs/hub-writeup.md` on all technical decisions
 - Resource categories are a fixed set of 22 — defined in `categories` lookup table and seeded in migration. Full list in `docs/schema-design-doc.md`
 - n8n is the automation layer — do not build Python microservices or call AI APIs directly from the app

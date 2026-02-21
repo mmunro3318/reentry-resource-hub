@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/sonner";
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
 
 const THEMES = ["dark", "light", "yass"];
-const THEME_LABELS = { dark: "Dark Glass Teal", light: "Warm Parchment", yass: "Yass, Girl" };
+const THEME_LABELS = { dark: "Dark", light: "Light", yass: "Yass" };
 
 const VIGNETTE = {
   dark: "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.4) 100%)",
@@ -16,6 +19,11 @@ export default function PreviewShell({ children }) {
   const [theme, setTheme] = useState("dark");
 
   const nextTheme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    return () => document.documentElement.removeAttribute("data-theme");
+  }, [theme]);
 
   return (
     <div
@@ -42,7 +50,13 @@ export default function PreviewShell({ children }) {
         </Button>
       </div>
 
-      {children}
+      <SidebarProvider>
+        <AppSidebar />
+        <SidebarInset>
+          <main className="flex-1">{children}</main>
+        </SidebarInset>
+      </SidebarProvider>
+      <Toaster />
     </div>
   );
 }
