@@ -1,6 +1,6 @@
 # n8n Docker Setup Guide
 
-Self-hosted n8n instance with Cloudflare tunnel to `munrodev.uk`.
+Self-hosted n8n instance with Cloudflare tunnel to `n8n.munrodev.uk`.
 
 ## Pre-requisites
 
@@ -38,13 +38,13 @@ Copy the output and paste it as the `N8N_ENCRYPTION_KEY` value in `.env`.
 ### 5. Configure Cloudflare tunnel token
 
 1. Go to [Cloudflare Zero Trust](https://one.dash.cloudflare.com/) → **Networks** → **Tunnels**
-2. Find your existing `munrodev.uk` tunnel → **Configure**
+2. Find your existing `n8n.munrodev.uk` tunnel → **Configure**
 3. Copy the tunnel token and paste it into `.env` as `CLOUDFLARE_TUNNEL_TOKEN`
 4. Under the **Public Hostname** tab, add or verify this route:
 
 | Public hostname | Service         |
 |-----------------|-----------------|
-| `munrodev.uk`   | `http://n8n:5678` |
+| `n8n.munrodev.uk`   | `http://n8n:5678` |
 
 Since `cloudflared` runs inside the same docker-compose network, it reaches n8n by service name — the target must be `http://n8n:5678`, not `http://localhost:5678`.
 
@@ -80,7 +80,7 @@ Enter your email, name, and password. This is a one-time setup — the account i
 
 ### 11. Verify tunnel
 
-After completing owner setup, confirm that [https://munrodev.uk](https://munrodev.uk) loads the n8n UI.
+After completing owner setup, confirm that [https://n8n.munrodev.uk](https://n8n.munrodev.uk) loads the n8n UI.
 
 ## Stopping / Restarting
 
@@ -100,5 +100,5 @@ docker compose down -v
 - [ ] `docker compose ps` shows both services running
 - [ ] `http://localhost:5678` loads the n8n UI
 - [ ] Owner account created successfully
-- [ ] `https://munrodev.uk` loads the n8n UI through the tunnel
-- [ ] n8n Settings → Webhook URL shows `https://munrodev.uk`
+- [ ] `https://n8n.munrodev.uk` loads the n8n UI through the tunnel
+- [ ] n8n Settings → Webhook URL shows `https://n8n.munrodev.uk`
