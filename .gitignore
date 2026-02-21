@@ -1,2 +1,5 @@
 workspace.md
 n8n/.env
+
+# SQLite database files
+db/*.db

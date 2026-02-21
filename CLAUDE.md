@@ -41,6 +41,8 @@ n8n/               → n8n workflow exports, docker-compose, env config
 
 ```bash
 npm install && npm run dev    # Dev server (port 3000, includes API routes)
+npm run db:migrate            # Run pending SQL migrations (auto-runs on app startup too)
+npm run db:seed               # Load sample resources for dev/testing
 ```
 
 ## Code Style
@@ -103,11 +105,24 @@ n8n workflows POST to `/api/pending-resources` (discovery) and update resource s
 - shadcn/ui works in pure JS — set `"tsx": false` in `components.json` and use `jsconfig.json` for path aliases
 - No separate Express server — all API routes live in Next.js Route Handlers for single-deployment on Vercel
 
+## Known Issues & Deferred Fixes
+
+Track items discovered during development that can't be fixed in the current task/phase. **Check this list when starting new work** — if a fix belongs in your current scope, handle it.
+
+*(No open issues — check back after next feature)*
+
+## Troubleshooting & Workarounds
+
+Record errors, fixes, and workarounds encountered during development. This section persists across context resets so solutions aren't re-discovered from scratch.
+
+- **`SyntaxError: Invalid or unexpected token` in inline `node -e` scripts** → Bash escapes `!` inside double-quoted strings (e.g., `!!` becomes history expansion, `!==` breaks). → Write a temp `.js` file and run it with `node file.js` instead of `node -e "..."` for any script containing `!`, `!!`, or `!==`.
+
 ## Active Technologies
 
 - JavaScript ES6+ (no TypeScript), Node.js + Next.js 16.1.6, React 19.2.3, Tailwind CSS v4, shadcn/ui (new-york style), clsx, tailwind-merge, class-variance-authority, lucide-react, tw-animate-css, radix-ui (001-shadcn-ui-setup)
-- N/A (no data layer for this feature) (001-shadcn-ui-setup)
+- SQLite via `better-sqlite3` ^12.6.2, custom migration runner (`app/src/lib/db/migrate.js`) (005-sqlite-db-foundation)
 
 ## Recent Changes
 
 - 001-shadcn-ui-setup: **Complete.** shadcn/ui initialized (new-york style, `"tsx": false`), Button/Card/Input components generated as `.jsx`. Font/palette preview page at `/preview/fonts` compares Inter, Manrope, IBM Plex Sans, Sora across dark-teal and warm-parchment themes. Font and palette choices pending — once decided, map values into `globals.css` OKLCH variables. shadcn components are installed but not yet rendered in any app page; next UI feature will be their first real consumer. Radix uses unified `radix-ui` package (not individual `@radix-ui/react-*`).
+- 005-sqlite-db-foundation: **Complete.** SQLite foundation: `better-sqlite3`, db connection singleton (`app/src/lib/db/index.js`), migration runner (`app/src/lib/db/migrate.js`), `setManyToMany` helper (`app/src/lib/db/helpers.js`), schema DDL (`db/migrations/001_schema.sql` — 11 tables + 9 indexes), seed data (`db/migrations/002_seed_data.sql` — 22 categories + 6 offense types), CLI scripts (`npm run db:migrate`, `npm run db:seed`), sample resources (`db/seed/sample-resources.sql`). `"type": "module"` added to `app/package.json`.
