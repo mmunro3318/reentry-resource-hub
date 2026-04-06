@@ -17,7 +17,9 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   useSidebar,
+  SidebarHeader,
 } from "@/components/ui/sidebar";
+import Logo from "@/components/logo";
 
 const NAV_ITEMS = [
   { label: "Resources", icon: Package, href: "#" },
@@ -32,6 +34,9 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
+      <SidebarHeader className="py-2">
+        <Logo collapsed={state === "collapsed"} />
+      </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarMenu>
@@ -53,9 +58,8 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton onClick={toggleSidebar}>
               <ChevronsLeft
-                className={`transition-transform duration-200 ${
-                  state === "collapsed" ? "rotate-180" : ""
-                }`}
+                className={`transition-transform duration-200 ${state === "collapsed" ? "rotate-180" : ""
+                  }`}
               />
               <span>Collapse</span>
             </SidebarMenuButton>
